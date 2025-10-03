@@ -37,7 +37,8 @@ public class AirbnbListingController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<IdResponse>> getListings(AirbnbListingSearchParams params, PaginationParameters pagination) {
+    public ResponseEntity<List<IdResponse>> getListings(
+            AirbnbListingSearchParams params, PaginationParameters pagination) {
         return ResponseEntity.ok(listingService.getListings(params, pagination));
     }
 

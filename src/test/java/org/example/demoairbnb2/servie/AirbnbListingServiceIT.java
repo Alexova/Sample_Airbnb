@@ -18,7 +18,6 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -28,15 +27,16 @@ class AirbnbListingServiceIT {
 
     @Container
     static MongoDBContainer mongo = new MongoDBContainer("mongo:7");
+    @Autowired
+    MongoTemplate mongoTemplate;
+    @Autowired
+    ListingsRepositiory listingsRepositiory;
+    AirbnbListingService service;
 
     @DynamicPropertySource
     static void mongoProps(DynamicPropertyRegistry registry) {
         registry.add("spring.data.mongodb.uri", mongo::getReplicaSetUrl);
     }
-
-    @Autowired MongoTemplate mongoTemplate;
-    @Autowired ListingsRepositiory listingsRepositiory;
-    AirbnbListingService service;
 
     @BeforeEach
     public void setUp() {
@@ -53,7 +53,7 @@ class AirbnbListingServiceIT {
 
     @Test
     void checkGetListingsBedroomsParam() {
-        AirbnbListingSearchParams params = new AirbnbListingSearchParams(null   , 2, null);
+        AirbnbListingSearchParams params = new AirbnbListingSearchParams(null, 2, null);
         List<IdResponse> result = service.getListings(params, new PaginationParameters(0, 10));
         assertThat(result).isNotNull();
         assertThat(result.size()).isEqualTo(4);
@@ -61,7 +61,7 @@ class AirbnbListingServiceIT {
 
     @Test
     void checkGetListingsAccommodatesParam() {
-        AirbnbListingSearchParams params = new AirbnbListingSearchParams(null   , null, 8);
+        AirbnbListingSearchParams params = new AirbnbListingSearchParams(null, null, 8);
         List<IdResponse> result = service.getListings(params, new PaginationParameters(0, 10));
         assertThat(result).isNotNull();
         assertThat(result.size()).isEqualTo(3);
@@ -69,7 +69,7 @@ class AirbnbListingServiceIT {
 
     @Test
     void checkGetListingsBedsParam() {
-        AirbnbListingSearchParams params = new AirbnbListingSearchParams(7   , null, null);
+        AirbnbListingSearchParams params = new AirbnbListingSearchParams(7, null, null);
         List<IdResponse> result = service.getListings(params, new PaginationParameters(0, 10));
         assertThat(result).isNotNull();
         assertThat(result.size()).isEqualTo(1);
@@ -77,7 +77,7 @@ class AirbnbListingServiceIT {
 
     @Test
     void getListingsCheckAllParams() {
-        AirbnbListingSearchParams params = new AirbnbListingSearchParams(5   , 2, 8);
+        AirbnbListingSearchParams params = new AirbnbListingSearchParams(5, 2, 8);
         List<IdResponse> result = service.getListings(params, new PaginationParameters(0, 10));
 
         assertThat(result).isNotNull();

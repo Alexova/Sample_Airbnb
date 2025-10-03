@@ -9,5 +9,4 @@ public class DemoAirbnb2Application {
     public static void main(String[] args) {
         SpringApplication.run(DemoAirbnb2Application.class, args);
     }
-
 }

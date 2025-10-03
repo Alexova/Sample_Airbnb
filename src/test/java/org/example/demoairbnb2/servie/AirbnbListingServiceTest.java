@@ -1,24 +1,31 @@
 package org.example.demoairbnb2.servie;
 
-
-import static org.assertj.core.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.*;
-
-import java.util.*;
-
 import org.bson.Document;
 import org.example.demoairbnb2.document.AirbnbListingDocument;
 import org.example.demoairbnb2.dto.query.AirbnbListingSearchParams;
 import org.example.demoairbnb2.repository.ListingsRepositiory;
 import org.example.demoairbnb2.util.exeption.RestException;
 import org.example.demoairbnb2.util.pagination.PaginationParameters;
-import org.junit.jupiter.api.*;
-import org.mockito.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class AirbnbListingServiceTest {
 
@@ -39,8 +46,9 @@ class AirbnbListingServiceTest {
         var expected = List.of(new AirbnbListingDocument(), new AirbnbListingDocument());
         when(mongo.find(any(Query.class), eq(AirbnbListingDocument.class))).thenReturn(expected);
 
-        var out = service.getListings(new AirbnbListingSearchParams(null, null, null),
-                new PaginationParameters(null, null));
+        var out =
+                service.getListings(
+                        new AirbnbListingSearchParams(null, null, null), new PaginationParameters(null, null));
 
         ArgumentCaptor<Query> captor = ArgumentCaptor.forClass(Query.class);
         verify(mongo).find(captor.capture(), eq(AirbnbListingDocument.class));
@@ -80,8 +88,7 @@ class AirbnbListingServiceTest {
     @Test
     void getRandomListing_objects_notFound() {
         when(mongo.findOne(any(Query.class), eq(AirbnbListingDocument.class))).thenReturn(null);
-        RestException ex = assertThrows(RestException.class,
-                () -> service.getRandomListing());
+        RestException ex = assertThrows(RestException.class, () -> service.getRandomListing());
         assertThat(ex.getStatus()).isEqualTo(HttpStatus.NOT_FOUND);
     }
 
@@ -105,14 +112,15 @@ class AirbnbListingServiceTest {
 
     @Test
     void getById_idNotPassed() throws NoSuchMethodException {
-        var validator = jakarta.validation.Validation
-                .buildDefaultValidatorFactory().getValidator();
+        var validator = jakarta.validation.Validation.buildDefaultValidatorFactory().getValidator();
 
         var method = AirbnbListingService.class.getMethod("getById", String.class);
-        var violations = validator.forExecutables()
-                .validateParameters(new AirbnbListingService(mongo, listingsRepositiory), method, new Object[]{ " " });
+        var violations =
+                validator
+                        .forExecutables()
+                        .validateParameters(
+                                new AirbnbListingService(mongo, listingsRepositiory), method, new Object[]{" "});
 
         assertFalse(violations.isEmpty());
-
     }
 }

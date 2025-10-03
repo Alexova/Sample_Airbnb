@@ -8,7 +8,7 @@ public class PaginationBuilder {
     }
 
     public static Query appendPagination(final Query query, PaginationParameters searchParameters) {
-        if (searchParameters == null ) {
+        if (searchParameters == null) {
             searchParameters = new PaginationParameters(null, null);
         }
 

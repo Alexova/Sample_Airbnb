@@ -12,5 +12,4 @@ public class AirbnbExceptionHandler {
     public ResponseEntity<String> handleRestException(RestException ex) {
         return ResponseEntity.status(ex.getStatus()).body(ex.getMessage());
     }
-
 }

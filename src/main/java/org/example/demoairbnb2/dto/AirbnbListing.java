@@ -2,45 +2,6 @@ package org.example.demoairbnb2.dto;
 
 public class AirbnbListing {
 
-    public enum Fields {
-        ID("id"),
-        OBJECT_ID("_id"),
-        LISTING_URL("listingUrl"),
-        NAME("name"),
-        SUMMARY("summary"),
-        SPACE("space"),
-        DESCRIPTION("description"),
-        NEIGHBORHOOD_OVERVIEW("neighborhoodOverview"),
-        NOTES("notes"),
-        TRANSIT("transit"),
-        ACCESS("access"),
-        INTERACTION("interaction"),
-        HOUSE_RULES("houseRules"),
-        PROPERTY_TYPE("propertyType"),
-        ROOM_TYPE("roomType"),
-        BED_TYPE("bedType"),
-        MINIMUM_NIGHTS("minimumNights"),
-        MAXIMUM_NIGHTS("maximumNights"),
-        CANCELLATION_POLICY("cancellationPolicy"),
-        LAST_SCRAPED("lastScraped"),
-        CALENDAR_LAST_SCRAPED("calendarLastScraped"),
-        FIRST_REVIEW("firstReview"),
-        LAST_REVIEW("lastReview"),
-        ACCOMMODATES("accommodates"),
-        BEDROOMS("bedrooms"),
-        BEDS("beds");
-
-        private final String field;
-
-        Fields(String field) {
-            this.field = field;
-        }
-
-        public String getField() {
-            return field;
-        }
-    }
-
     private String id;
     private String listingUrl;
     private String name;
@@ -267,5 +228,42 @@ public class AirbnbListing {
         this.beds = beds;
     }
 
+    public enum Fields {
+        ID("id"),
+        OBJECT_ID("_id"),
+        LISTING_URL("listingUrl"),
+        NAME("name"),
+        SUMMARY("summary"),
+        SPACE("space"),
+        DESCRIPTION("description"),
+        NEIGHBORHOOD_OVERVIEW("neighborhoodOverview"),
+        NOTES("notes"),
+        TRANSIT("transit"),
+        ACCESS("access"),
+        INTERACTION("interaction"),
+        HOUSE_RULES("houseRules"),
+        PROPERTY_TYPE("propertyType"),
+        ROOM_TYPE("roomType"),
+        BED_TYPE("bedType"),
+        MINIMUM_NIGHTS("minimumNights"),
+        MAXIMUM_NIGHTS("maximumNights"),
+        CANCELLATION_POLICY("cancellationPolicy"),
+        LAST_SCRAPED("lastScraped"),
+        CALENDAR_LAST_SCRAPED("calendarLastScraped"),
+        FIRST_REVIEW("firstReview"),
+        LAST_REVIEW("lastReview"),
+        ACCOMMODATES("accommodates"),
+        BEDROOMS("bedrooms"),
+        BEDS("beds");
 
+        private final String field;
+
+        Fields(String field) {
+            this.field = field;
+        }
+
+        public String getField() {
+            return field;
+        }
+    }
 }

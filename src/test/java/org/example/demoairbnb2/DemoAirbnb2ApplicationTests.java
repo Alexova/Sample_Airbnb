@@ -9,5 +9,4 @@ class DemoAirbnb2ApplicationTests {
     @Test
     void contextLoads() {
     }
-
 }

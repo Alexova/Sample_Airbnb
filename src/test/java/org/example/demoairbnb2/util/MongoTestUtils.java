@@ -1,17 +1,15 @@
 package org.example.demoairbnb2.util;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.mongodb.BasicDBObject;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 import org.testcontainers.containers.MongoDBContainer;
 
 import java.io.InputStream;
 import java.util.List;
-
-import com.mongodb.client.MongoClients;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
 
 public class MongoTestUtils {
     private static final ObjectMapper MAPPER = new ObjectMapper();
@@ -23,7 +21,8 @@ public class MongoTestUtils {
             }
 
             // Parse JSON array → list of generic maps
-            List<Document> docs = MAPPER.readValue(in, new TypeReference<List<Document>>() {});
+            List<Document> docs = MAPPER.readValue(in, new TypeReference<List<Document>>() {
+            });
 
             // Connect to the container
             try (var client = MongoClients.create(mongo.getReplicaSetUrl())) {
@@ -38,5 +37,3 @@ public class MongoTestUtils {
         }
     }
 }
-
-

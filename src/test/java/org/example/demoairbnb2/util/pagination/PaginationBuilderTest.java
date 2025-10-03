@@ -2,7 +2,8 @@ package org.example.demoairbnb2.util.pagination;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.data.mongodb.core.query.Query;
-import static org.assertj.core.api.Assertions.*;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class PaginationBuilderTest {
 
@@ -36,6 +37,4 @@ class PaginationBuilderTest {
         assertThat(query.getLimit()).isEqualTo(limit);
         assertThat(query.getSkip()).isEqualTo(offset);
     }
-
-
 }

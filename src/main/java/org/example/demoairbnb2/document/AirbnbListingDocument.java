@@ -8,7 +8,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AirbnbListingDocument {
 
-
     @Id
     private String id;
 
