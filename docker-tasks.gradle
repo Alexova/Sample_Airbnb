@@ -1,0 +1,33 @@
+tasks.register('startMongo', Exec) {
+    // start only the Mongo service (and build if it has a build section)
+    commandLine 'docker', 'start', 'mongo'
+}
+
+tasks.register('composeUpApp', Exec) {
+    // start only the app (Compose will start its deps unless you add --no-deps)
+    commandLine 'docker', 'compose', 'up', '-d', '--build', 'app'
+}
+
+tasks.register('startAll', Exec ) {
+    dependsOn 'startMongo', 'composeUpApp'
+}
+
+tasks.register('stopMongo', Exec) {
+    commandLine 'docker', 'stop', 'mongo'
+}
+
+tasks.register('composeStopApp', Exec) {
+    commandLine 'docker', 'compose', 'stop', 'app'
+}
+
+tasks.register('stopAll', Exec) {
+    dependsOn 'stopMongo', 'composeStopApp'
+}
+
+tasks.register('composeLogsApp', Exec) {
+    commandLine 'docker', 'compose', 'logs', '-f', 'app'
+}
+
+tasks.register('restartAll', Exec) {
+    dependsOn('stopAll', 'startAll')
+}

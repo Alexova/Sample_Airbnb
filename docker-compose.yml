@@ -1,0 +1,30 @@
+# docker-compose.yml
+version: "3.9"
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+      - "5005:5005"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/sample_airbnb
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    networks:
+      - shared
+  mongo:
+    image: mvertes/alpine-mongo
+    container_name: mongo
+    hostname: a2cff4eea7b1
+    mac_address: 42:60:67:ee:af:c9
+    ports:
+      - "2717:27017"
+    environment:
+      PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    volumes:
+      - ~/mongodb:/data/db
+    networks:
+      - default
+    restart: "no"
+networks:
+  shared:
+    external: true
